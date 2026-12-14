@@ -790,24 +790,54 @@ h1, h2, h3, h4, h5, h6 {
 #hero .carousel-item {
   width: 100%;
   height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+#hero .carousel-background,
+#hero .carousel-item::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#hero .carousel-background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: center top;
+}
+
+#hero .carousel-item:nth-child(even) {
+  --hero-pan: 2%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #hero .carousel-item.active .carousel-background img,
+  #hero .carousel-item-next .carousel-background img,
+  #hero .carousel-item-prev .carousel-background img {
+    animation: hero-photo-motion 5s ease-out both;
+  }
+
+  @keyframes hero-photo-motion {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: translateX(var(--hero-pan, -2%)) scale(1.1);
+    }
+  }
 }
 
 #hero .carousel-item::before {
   content: '';
+  z-index: 1;
   background-color: rgba(21, 27, 26, 0.7);
-  position: absolute;
-  height: 100vh;
-  width: 100%;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
 }
 
 #hero .carousel-container {
+  z-index: 2;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -840,7 +870,6 @@ h1, h2, h3, h4, h5, h6 {
 
 #hero .carousel-inner .carousel-item {
   transition-property: opacity;
-  background-position: center top;
 }
 
 #hero .carousel-inner .carousel-item,

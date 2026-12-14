@@ -125,8 +125,6 @@
     heroCarouselIndicators.append("<li data-target='#heroCarousel' data-slide-to='" + index + "' class='active'></li>"):
       heroCarouselIndicators.append("<li data-target='#heroCarousel' data-slide-to='" + index + "'></li>");
 
-    $(this).css("background-image", "url('" + $(this).children('.carousel-background').children('img').attr('src') + "')");
-    $(this).children('.carousel-background').remove();
   });
 
   heroCarousel.on('slid.bs.carousel', function(e) {
