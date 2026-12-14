@@ -117,6 +117,31 @@
   <link href="assets/css/style.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <style>
+    #header #darkModeToggle {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      padding: 0 !important;
+      align-self: center;
+      border-radius: 5px;
+    }
+
+    #darkModeToggle .bx {
+      font-size: 20px;
+    }
+
+    .dark-mode #darkModeToggle .bx-moon,
+    .light-mode #darkModeToggle .bx-sun {
+      display: none;
+    }
+
+    #darkModeToggle:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -4px;
+    }
+
     .marquee-style {
       background-color: #f0f0f0; 
       color: #464242; 
@@ -430,7 +455,10 @@
       <h1 class="text-light">
         <a href="index.html"><span>Monirul Mahmud</span></a>
       </h1>
-      <button id="darkModeToggle" class="dark ms-3" style="font-size: 13px; padding:8px;">Light Mode</button>
+      <button id="darkModeToggle" class="dark ms-3" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <i class="bx bx-sun" aria-hidden="true"></i>
+        <i class="bx bx-moon" aria-hidden="true"></i>
+      </button>
     </div>
 
     <!-- Aligning the navigation menu to the right -->
@@ -1650,22 +1678,17 @@ updateGallery();
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const darkModeToggle = document.getElementById('darkModeToggle');
-  const body = document.getElementById('body');
-
-  // Debugging to see if multiple listeners are attached
-  console.log('Event listener attached');
+  const body = document.body;
 
   darkModeToggle.addEventListener('click', (event) => {
-    console.log('Button clicked'); // Should appear only once per click
-    event.stopPropagation(); // Prevent event interference
-    body.classList.toggle('dark-mode');
-    body.classList.toggle('light-mode');
-    darkModeToggle.textContent = body.classList.contains('dark-mode') 
-      ? 'Light Mode' 
-      : 'Dark Mode';
+    event.stopPropagation();
+    const isDark = body.classList.toggle('dark-mode');
+    body.classList.toggle('light-mode', !isDark);
+    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    darkModeToggle.setAttribute('aria-label', label);
+    darkModeToggle.title = label;
   });
 });
-
 
 </script>
 
