@@ -125,11 +125,45 @@
       height: 40px;
       padding: 0 !important;
       align-self: center;
-      border-radius: 5px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      box-shadow: none;
+      color: #25313d;
+      cursor: pointer;
+    }
+
+    body.dark-mode #header #darkModeToggle {
+      color: #fff;
+    }
+
+    #header #darkModeToggle::before {
+      content: none;
     }
 
     #darkModeToggle .bx {
       font-size: 20px;
+      transition: color 300ms ease;
+    }
+
+    #darkModeToggle:hover .bx {
+      color: #1769d2;
+    }
+
+    .dark-mode #darkModeToggle:hover .bx {
+      color: #55aaff;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #darkModeToggle:hover .bx {
+        animation: theme-icon-spin 600ms ease-in-out;
+      }
+
+      @keyframes theme-icon-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
     }
 
     .dark-mode #darkModeToggle .bx-moon,
