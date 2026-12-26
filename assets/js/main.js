@@ -37,9 +37,7 @@
         }
 
         if ($('body').hasClass('mobile-nav-active')) {
-          $('body').removeClass('mobile-nav-active');
-          $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-          $('.mobile-nav-overly').fadeOut();
+          setMobileNavOpen(false);
         }
         return false;
       }
@@ -60,18 +58,44 @@
   });
 
   // Mobile Navigation
+  function setMobileNavOpen(isOpen) {
+    $('body').toggleClass('mobile-nav-active', isOpen);
+    $('.mobile-nav-toggle')
+      .attr('aria-expanded', isOpen)
+      .attr('aria-label', isOpen ? 'Close menu' : 'Open menu')
+      .find('i')
+      .toggleClass('icofont-navigation-menu', !isOpen)
+      .toggleClass('icofont-close', isOpen);
+    $('.mobile-nav-overly').toggle(isOpen);
+  }
+
   if ($('.nav-menu').length) {
     var $mobile_nav = $('.nav-menu').clone().prop({
-      class: 'mobile-nav d-lg-none'
-    });
+      class: 'mobile-nav d-lg-none',
+      id: 'mobile-nav'
+    }).attr('aria-label', 'Mobile navigation');
     $('body').append($mobile_nav);
-    $('body').prepend('<button type="button" class="mobile-nav-toggle d-lg-none"><i class="icofont-navigation-menu"></i></button>');
     $('body').append('<div class="mobile-nav-overly"></div>');
 
-    $(document).on('click', '.mobile-nav-toggle', function(e) {
-      $('body').toggleClass('mobile-nav-active');
-      $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-      $('.mobile-nav-overly').toggle();
+    $('.mobile-nav-toggle').on('click', function() {
+      var isOpen = !$('body').hasClass('mobile-nav-active');
+      setMobileNavOpen(isOpen);
+      if (isOpen) {
+        $mobile_nav.find('a').first().trigger('focus');
+      }
+    });
+
+    $(document).on('keydown', function(e) {
+      if (e.key === 'Escape' && $('body').hasClass('mobile-nav-active')) {
+        setMobileNavOpen(false);
+        $('.mobile-nav-toggle').trigger('focus');
+      }
+    });
+
+    window.matchMedia('(min-width: 992px)').addEventListener('change', function(e) {
+      if (e.matches) {
+        setMobileNavOpen(false);
+      }
     });
 
     $(document).on('click', '.mobile-nav .drop-down > a', function(e) {
@@ -84,9 +108,7 @@
       var container = $(".mobile-nav, .mobile-nav-toggle");
       if (!container.is(e.target) && container.has(e.target).length === 0) {
         if ($('body').hasClass('mobile-nav-active')) {
-          $('body').removeClass('mobile-nav-active');
-          $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
-          $('.mobile-nav-overly').fadeOut();
+          setMobileNavOpen(false);
         }
       }
     });

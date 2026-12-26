@@ -114,7 +114,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
   
 
-  <link href="assets/css/style.css?v=hero-motion-3s" rel="stylesheet">
+  <link href="assets/css/style.css?v=mobile-nav" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
   <style>
     #header #darkModeToggle {
@@ -131,6 +131,14 @@
       box-shadow: none;
       color: #25313d;
       cursor: pointer;
+    }
+
+    @media (max-width: 991.98px) {
+      #header #darkModeToggle {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+      }
     }
 
     body.dark-mode #header #darkModeToggle {
@@ -250,14 +258,15 @@
 
     .image-gallery {
       position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: 100%;
       overflow: hidden;
     }
 
     .gallery-wrapper {
+      position: relative;
+      left: 50%;
       display: flex;
+      width: max-content;
       gap: 1px;
       transition: transform 0.5s ease-in-out;
     }
@@ -266,9 +275,14 @@
       text-align: center;
       flex-shrink: 0;
       width: 250px;
+      opacity: 0.2;
+      transform: scale(0.6);
+      transition: all 0.5s ease;
+    }
+
+    .gallery-item.adjacent {
       opacity: 0.5;
       transform: scale(0.8);
-      transition: all 0.5s ease;
     }
 
     .gallery-item img {
@@ -375,10 +389,6 @@
 
       .news-text {
         padding-right: 0;
-      }
-
-      .image-gallery {
-        padding: 0 42px;
       }
 
       .gallery-item {
@@ -494,6 +504,10 @@
         <i class="bx bx-moon" aria-hidden="true"></i>
       </button>
     </div>
+
+    <button type="button" class="mobile-nav-toggle d-lg-none" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+      <i class="icofont-navigation-menu" aria-hidden="true"></i>
+    </button>
 
     <!-- Aligning the navigation menu to the right -->
     <nav class="nav-menu d-none d-lg-block ml-auto">
@@ -1280,7 +1294,7 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
     
         <!-- Custom Image Gallery -->
         <div class="image-gallery">
-          <button class="gallery-nav prev">&lt;</button>
+          <button type="button" class="gallery-nav prev" aria-label="Previous photo">&lt;</button>
           <div class="gallery-wrapper">
             <!-- Each image -->
             <div class="gallery-item">
@@ -1342,7 +1356,7 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
             
 
           </div>
-          <button class="gallery-nav next">&gt;</button>
+          <button type="button" class="gallery-nav next" aria-label="Next photo">&gt;</button>
         </div>
       </div>
     </div>
@@ -1415,13 +1429,6 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
   animation-play-state: paused;
 }
 
-.contact iframe,
-.contact-form-frame {
-  width: 100%;
-  max-width: 840px;
-  border: 0;
-}
-
 @keyframes scroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(calc(-300px * 5)); } /* (Width + Margin) * Number of Original Items */
@@ -1439,11 +1446,6 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
 
   .marquee-item img {
     max-height: 120px;
-  }
-
-  .contact iframe,
-  .contact-form-frame {
-    min-height: 920px;
   }
 }
     </style>
@@ -1551,25 +1553,15 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
 
       <div class="container">
         <div class="section-title">
-          <h2>Get in Touch ⮞</h2><hr>
+          <h2>Get in Touch ?</h2><hr>
         </div>
-      </div>
 
-      <div class="container-fluid">
-        
-        <div class="row">
-          <div class="col-lg-12 d-flex justify-content-center">
-            
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSebyUc0-iS76YeFRFRYAnlXBm7iKc84jOKSPMvIpWyfsYx39Q/viewform?embedded=true" width="840" height="1055" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-
-            </div>
-          </div>
-        </div>
-<br><br>
-
-
-       
-
+        <iframe class="contact-form-frame"
+                title="Get in touch"
+                src="https://docs.google.com/forms/d/e/1FAIpQLSebyUc0-iS76YeFRFRYAnlXBm7iKc84jOKSPMvIpWyfsYx39Q/viewform?embedded=true"
+                width="840"
+                height="1055"
+                style="display: block; width: 100% !important; max-width: 840px !important; height: 1055px !important; max-height: none !important; margin: 0 auto; border: 0;"></iframe>
       </div>
     </section><!-- End Contact Us Section -->
 
@@ -1656,7 +1648,7 @@ Forensic'</span> and <span>'Inherited Alignment Backdoors Across LLM Derivative 
     }
   </script>
   <!-- Template Main JS File -->
-  <script src="assets/js/main.js?v=hero-motion"></script>
+  <script src="assets/js/main.js?v=mobile-nav"></script>
   <script src="https://use.fontawesome.com/your-embed-code.js"></script>
 
   <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
@@ -1670,27 +1662,18 @@ const nextButton = document.querySelector('.gallery-nav.next');
 
 let currentIndex = 0;
 
-// Update visible images
+function centerActivePhoto() {
+  const active = items[currentIndex];
+  const center = active.offsetLeft + active.offsetWidth / 2;
+  wrapper.style.transform = `translateX(${-center}px)`;
+}
+
 function updateGallery() {
   items.forEach((item, index) => {
-    item.classList.remove('active');
-
-    if (index === currentIndex) {
-      item.classList.add('active');
-      item.style.transform = 'scale(1)';
-      item.style.opacity = '1';
-    } else if (index === currentIndex - 1 || index === currentIndex + 1) {
-      item.style.transform = 'scale(0.8)';
-      item.style.opacity = '0.5';
-    } else {
-      item.style.transform = 'scale(0.6)';
-      item.style.opacity = '0.2';
-    }
+    item.classList.toggle('active', index === currentIndex);
+    item.classList.toggle('adjacent', Math.abs(index - currentIndex) === 1);
   });
-
-  // Shift the gallery
-  const offset = -(currentIndex - 5) * 220; // Adjust width based on item size + gap
-  wrapper.style.transform = `translateX(${offset}px)`;
+  centerActivePhoto();
 }
 
 // Move to the previous set of images
@@ -1705,8 +1688,9 @@ nextButton.addEventListener('click', () => {
   updateGallery();
 });
 
-// Initialize the gallery
 updateGallery();
+const galleryResizeObserver = new ResizeObserver(centerActivePhoto);
+galleryResizeObserver.observe(wrapper);
 </script>
 
 <script>

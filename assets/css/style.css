@@ -470,14 +470,17 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 991.98px) {
   #header {
+    position: relative;
     height: auto;
     min-height: 70px;
   }
 
+  .mobile-nav-active #header {
+    z-index: 9998 !important;
+  }
+
   #header .container {
     align-items: center;
-    flex-wrap: wrap;
-    padding-right: 60px;
   }
 
   #header .logo {
@@ -524,10 +527,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 767.98px) {
-  #header .container {
-    padding-right: 56px;
-  }
-
   #header .logo h1 {
     font-size: 30px !important;
     padding: 0;
@@ -550,10 +549,6 @@ h1, h2, h3, h4, h5, h6 {
 
   #header {
     padding: 8px 0;
-  }
-
-  #header .container {
-    padding-right: 52px;
   }
 
   #header .logo-img {
@@ -682,10 +677,11 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 9999;
   overflow-y: auto;
   left: -360px;
-  width: 260px;
+  width: min(260px, calc(100% - 116px));
   padding-top: 18px;
-  background: rgba(43, 56, 54, 0.7);
-  transition: 0.4s;
+  background: #253633;
+  visibility: hidden;
+  transition: left 0.4s, visibility 0.4s;
 }
 
 .mobile-nav * {
@@ -698,7 +694,8 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   position: relative;
   color: #fff;
-  padding: 10px 20px;
+  min-height: 44px;
+  padding: 12px 20px;
   font-weight: 500;
   transition: ease-in-out 0.3s;
 }
@@ -733,23 +730,33 @@ h1, h2, h3, h4, h5, h6 {
   padding-left: 20px;
 }
 
-.mobile-nav-toggle {
-  position: fixed;
-  top: 20px;
-  right: 15px;
-  z-index: 9998;
+#header .mobile-nav-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-left: 8px;
+  padding: 0;
   border: 0;
-  background: none;
+  background: transparent;
+  box-shadow: none;
+  color: #117d6c;
   font-size: 24px;
-  transition: all 0.4s;
-  outline: none !important;
   line-height: 1;
   cursor: pointer;
-  text-align: right;
 }
 
-.mobile-nav-toggle i {
-  color: #1bbca3;
+body.dark-mode #header .mobile-nav-toggle {
+  color: #58e5d1;
+}
+
+#header .mobile-nav-toggle::before {
+  content: none;
+}
+
+#header .mobile-nav-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .mobile-nav-overly {
@@ -770,10 +777,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .mobile-nav-active .mobile-nav {
   left: 0;
-}
-
-.mobile-nav-active .mobile-nav-toggle i {
-  color: #fff;
+  visibility: visible;
 }
 
 /*--------------------------------------------------------------
